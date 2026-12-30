@@ -27,6 +27,7 @@ class _HoldToSecureButtonState extends State<HoldToSecureButton>
         setState(() => _state = ButtonState.loading);
 
         await Future.delayed(const Duration(seconds: 1));
+        if (!mounted) return;
 
         setState(() => _state = ButtonState.success);
       }

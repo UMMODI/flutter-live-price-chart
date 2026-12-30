@@ -1,4 +1,4 @@
-# Luxury Flash Drop - Architecture Notes
+# Live Price Chart - Architecture Notes
 
 ## Overview
 
@@ -49,14 +49,14 @@ Some decisions I made here:
 - Added gradient stroke and fill for a cleaner look
 - Wrapped it inside RepaintBoundary to avoid unnecessary repaints
 
-Also, the chart only rebuilds when its data changes (not on every price update).
+The chart sits inside the `BlocBuilder` that shows the price and stock, so it also rebuilds when that parent rebuilds. Each price update adds a chart point, so in practice it repaints on every update.
 
 ---
 
 ## Animations
 
 ### Price Updates
-Price changes are animated using AnimatedSwitcher so they don’t jump abruptly.
+The price text is replaced directly on each update, without a transition.
 
 ### Hold to Secure Button
 This is handled using an AnimationController.
@@ -76,7 +76,7 @@ A few things I paid attention to:
 
 - Avoided rebuilding the whole screen on every stream update
 - Limited chart data points to reduce GPU load
-- Used RepaintBoundary for chart and button
+- Used RepaintBoundary for the chart
 - Moved heavy work to isolate
 - Used const widgets wherever possible
 

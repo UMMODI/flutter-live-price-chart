@@ -39,6 +39,11 @@ class ProductPage extends StatelessWidget {
                     color: Colors.white,
                   ),
                 ),
+                const SizedBox(height: 8),
+                Text(
+                  "${state.inventory} left in stock",
+                  style: const TextStyle(fontSize: 16, color: Colors.white70),
+                ),
                 const SizedBox(height: 16),
                 BlocBuilder<PriceBloc, PriceState>(
                   buildWhen: (prev, curr) =>

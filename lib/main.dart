@@ -16,7 +16,7 @@ class LuxuryApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      showPerformanceOverlay: true,
+      showPerformanceOverlay: false,
 
       theme: ThemeData.dark(),
 
