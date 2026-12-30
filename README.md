@@ -2,6 +2,8 @@
 
 A one-screen Flutter demo: a product price that changes every 800 ms, a chart drawn with `CustomPainter`, and a hold-to-confirm button. All data is simulated on the device; there is no backend.
 
+<img src="docs/screenshot.png" alt="Product page with the live price, stock count, price chart and hold button" width="280">
+
 ## What it shows
 
 - **Stream to UI with BLoC:** a mock repository emits a new price every 800 ms and the bloc consumes it with `emit.forEach`
